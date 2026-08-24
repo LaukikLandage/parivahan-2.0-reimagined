@@ -78,14 +78,14 @@ export const Header = () => {
             onClick={() => handleNavClick('home')}
             aria-current={activeTab === 'home' ? 'page' : undefined}
           >
-            Home
+            <span className="nav-link-text">Home</span>
           </button>
           <button 
             className={`nav-link ${activeTab === 'application' ? 'active' : ''}`}
             onClick={() => handleNavClick('application')}
             aria-current={activeTab === 'application' ? 'page' : undefined}
           >
-            Vehicle Services
+            <span className="nav-link-text">Vehicle Services</span>
           </button>
 
           <button 
@@ -93,14 +93,14 @@ export const Header = () => {
             onClick={() => handleNavClick('status')}
             aria-current={activeTab === 'status' ? 'page' : undefined}
           >
-            Compliance
+            <span className="nav-link-text">Compliance</span>
           </button>
           <button 
             className={`nav-link ${activeTab === 'dashboard' ? 'active' : ''}`}
             onClick={() => handleNavClick('dashboard')}
             aria-current={activeTab === 'dashboard' ? 'page' : undefined}
           >
-            Dashboard
+            <span className="nav-link-text">Dashboard</span>
           </button>
         </nav>
 

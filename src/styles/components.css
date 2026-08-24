@@ -532,9 +532,9 @@
   font-weight: 600;
   color: #18233F;
   height: 76px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  position: relative;
+  justify-content: center;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -542,31 +542,45 @@
   transition: color 180ms ease;
 }
 
-.navbar-navigation .nav-link:hover {
+.navbar-navigation .nav-link-text {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.navbar-navigation .nav-link-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #146EF5;
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 180ms ease, opacity 180ms ease;
+  opacity: 0;
+}
+
+.navbar-navigation .nav-link:hover .nav-link-text {
   color: #146EF5;
 }
 
-.navbar-navigation .nav-link.active {
+.navbar-navigation .nav-link:hover .nav-link-text::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.navbar-navigation .nav-link.active .nav-link-text {
   color: #0B1026;
   font-weight: 700;
 }
 
-.navbar-navigation .nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  border-radius: 999px;
-  background: #146EF5;
-  transform: scaleX(0);
-  transition: transform 180ms ease;
-  transform-origin: left;
-}
-
-.navbar-navigation .nav-link.active::after {
+.navbar-navigation .nav-link.active .nav-link-text::after {
   transform: scaleX(1);
+  opacity: 1;
 }
 
 /* Mobile Drawer & Backdrop */
