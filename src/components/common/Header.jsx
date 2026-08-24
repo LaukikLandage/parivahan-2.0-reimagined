@@ -25,7 +25,7 @@ export const Header = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Lock body scrolling when mobile drawer is open
+  // Lock body scroll when mobile menu is open
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = 'hidden';
@@ -37,7 +37,7 @@ export const Header = () => {
     };
   }, [mobileOpen]);
 
-  // Handle Escape key to close mobile drawer
+  // Handle Escape key
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -50,27 +50,40 @@ export const Header = () => {
   }, []);
 
   return (
-    <header className="main-header" style={{ position: 'sticky', top: 0, zIndex: 100 }}>
-      <div className="container header-container">
+    <header className="main-navbar">
+      <div className="navbar-container">
         
-        {/* LEFT: Brand Logo & Emblem */}
-        <a href="#" className="brand-wrapper" onClick={(e) => { e.preventDefault(); handleNavClick('home'); }}>
-          <img src="/assets/emblem.svg" alt="Emblem of India" className="emblem-img" />
-          <div className="brand-divider"></div>
-          <img src="/assets/parivahan-logo.svg" alt="Parivahan 2.0" className="brand-logo-img" />
+        {/* BRANDING GROUP: Emblem + Parivahan Logo */}
+        <a 
+          href="#" 
+          className="navbar-brand" 
+          onClick={(e) => { e.preventDefault(); handleNavClick('home'); }}
+        >
+          <img 
+            src="/assets/emblem.svg" 
+            alt="Government of India Emblem" 
+            className="navbar-emblem" 
+          />
+          <img 
+            src="/assets/parivahan-logo.svg" 
+            alt="Parivahan 2.0" 
+            className="navbar-logo" 
+          />
         </a>
 
-        {/* CENTER: Navigation (centered desktop link layout) */}
-        <nav className="main-nav">
+        {/* DESKTOP NAVIGATION */}
+        <nav className="navbar-navigation">
           <button 
             className={`nav-link ${activeTab === 'home' ? 'active' : ''}`}
             onClick={() => handleNavClick('home')}
+            aria-current={activeTab === 'home' ? 'page' : undefined}
           >
             Home
           </button>
           <button 
             className={`nav-link ${activeTab === 'application' ? 'active' : ''}`}
             onClick={() => handleNavClick('application')}
+            aria-current={activeTab === 'application' ? 'page' : undefined}
           >
             Vehicle Services
           </button>
@@ -83,37 +96,39 @@ export const Header = () => {
           <button 
             className={`nav-link ${activeTab === 'status' ? 'active' : ''}`}
             onClick={() => handleNavClick('status')}
+            aria-current={activeTab === 'status' ? 'page' : undefined}
           >
             Compliance
           </button>
           <button 
             className={`nav-link ${activeTab === 'dashboard' ? 'active' : ''}`}
             onClick={() => handleNavClick('dashboard')}
+            aria-current={activeTab === 'dashboard' ? 'page' : undefined}
           >
             Dashboard
           </button>
         </nav>
 
-        {/* RIGHT: User Profile & Actions */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        {/* ACTIONS: Profile + Mobile Menu Button */}
+        <div className="navbar-actions">
           <div style={{ position: 'relative' }}>
             <button 
-              className="profile-btn"
+              className="navbar-profile-btn"
               onClick={() => setProfileOpen(!profileOpen)}
               aria-expanded={profileOpen}
-              aria-label="User profile menu"
+              aria-label="User account menu"
             >
-              <div className="avatar avatar-sm">{user.initials}</div>
-              <span className="profile-name">{user.name}</span>
-              <ChevronDown size={14} style={{ color: 'var(--color-text-secondary)' }} />
+              <div className="navbar-avatar">{user.initials}</div>
+              <span className="navbar-profile-name">{user.name}</span>
+              <ChevronDown size={14} style={{ color: '#667085', flexShrink: 0 }} />
             </button>
 
             {/* Profile Dropdown */}
             {profileOpen && (
               <div className="dropdown fade-in">
                 <div className="dropdown-header">
-                  <strong style={{ fontSize: '0.875rem', color: 'var(--color-navy-950)' }}>{user.name}</strong>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>{user.location} • Citizen</div>
+                  <strong style={{ fontSize: '0.875rem', color: '#0B1026' }}>{user.name}</strong>
+                  <div style={{ fontSize: '0.75rem', color: '#667085' }}>{user.location} • Citizen</div>
                 </div>
                 <button onClick={() => handleNavClick('dashboard')} className="dropdown-item">
                   <ShieldCheck size={16} />
@@ -136,78 +151,56 @@ export const Header = () => {
             )}
           </div>
 
-          {/* Hamburger Mobile Menu Toggle Button */}
+          {/* Mobile Menu Button */}
           <button 
-            className="mobile-menu-btn"
+            className="navbar-menu-btn"
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle main menu"
+            aria-label="Toggle menu"
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Backdrop Overlay */}
+      {/* Mobile Drawer Backdrop */}
       {mobileOpen && (
         <div 
-          style={{
-            position: 'fixed',
-            top: '74px', // aligned with bottom of header
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background: 'rgba(11, 16, 38, 0.4)',
-            backdropFilter: 'blur(2px)',
-            zIndex: 90
-          }}
+          className="mobile-backdrop"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
-      {/* Mobile Drawer (Clean bottom-sheet style or slide-down) */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
-        <div 
-          className="mobile-drawer" 
-          style={{
-            position: 'absolute',
-            top: '100%',
-            left: 0,
-            right: 0,
-            zIndex: 99,
-            backgroundColor: 'var(--color-surface)',
-            borderBottom: '1px solid var(--color-border)',
-            boxShadow: 'var(--shadow-md)',
-            padding: 'var(--sp-4) var(--sp-6)'
-          }}
-        >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <button onClick={() => handleNavClick('home')} className="mobile-nav-link" style={{ minHeight: '48px' }}>
+        <div className="mobile-drawer">
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <button onClick={() => handleNavClick('home')} className="mobile-drawer-item">
               <HomeIcon size={18} />
               <span>Home</span>
             </button>
-            <button onClick={() => handleNavClick('application')} className="mobile-nav-link" style={{ minHeight: '48px' }}>
+            <button onClick={() => handleNavClick('application')} className="mobile-drawer-item">
               <Car size={18} />
               <span>Vehicle Services</span>
             </button>
-            <button onClick={() => handleNavClick('application')} className="mobile-nav-link" style={{ minHeight: '48px' }}>
+            <button onClick={() => handleNavClick('application')} className="mobile-drawer-item">
               <FileText size={18} />
               <span>Licence Services</span>
             </button>
-            <button onClick={() => handleNavClick('status')} className="mobile-nav-link" style={{ minHeight: '48px' }}>
+            <button onClick={() => handleNavClick('status')} className="mobile-drawer-item">
               <ShieldCheck size={18} />
               <span>Compliance</span>
             </button>
-            <button onClick={() => handleNavClick('dashboard')} className="mobile-nav-link" style={{ minHeight: '48px' }}>
+            <button onClick={() => handleNavClick('dashboard')} className="mobile-drawer-item">
               <LayoutDashboard size={18} />
               <span>Dashboard</span>
             </button>
-            <div className="dropdown-divider" style={{ margin: 'var(--sp-2) 0' }}></div>
-            <button onClick={() => handleNavClick('profile')} className="mobile-nav-link" style={{ minHeight: '48px' }}>
+            <div className="dropdown-divider" style={{ margin: '8px 0' }}></div>
+            <button onClick={() => handleNavClick('profile')} className="mobile-drawer-item">
               <User size={18} />
               <span>My Profile ({user.name})</span>
             </button>
-            <button onClick={() => handleNavClick('home')} className="mobile-nav-link" style={{ minHeight: '48px' }}>
+            <button onClick={() => handleNavClick('home')} className="mobile-drawer-item">
               <HelpCircle size={18} />
               <span>Help & Support</span>
             </button>
