@@ -1493,3 +1493,372 @@
   .services-grid { gap: var(--sp-4); }
   .footer-grid { grid-template-columns: 1fr; }
 }
+
+/* ─────────────────────────────────────────────
+   20. APPLICATION FLOW STEPPER & REDESIGN
+   ───────────────────────────────────────────── */
+.app-flow-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: calc(100% - 48px);
+  padding: 48px 24px 80px;
+}
+
+@media (max-width: 1024px) {
+  .app-flow-container {
+    padding: 32px 20px 64px;
+    width: calc(100% - 32px);
+  }
+}
+
+@media (max-width: 640px) {
+  .app-flow-container {
+    padding: 24px 16px 48px;
+    width: calc(100% - 24px);
+  }
+}
+
+.back-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid #D9E0EA;
+  border-radius: 10px;
+  background: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  color: #17213D;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.back-btn-secondary:hover {
+  background: #F5F8FC;
+  border-color: #B8C4D6;
+  transform: translateX(-2px);
+}
+
+.app-page-title {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #0B1026;
+  margin-top: 24px;
+}
+
+.app-page-sub {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #64748B;
+  margin-top: 8px;
+}
+
+/* Stepper Card Container */
+.stepper-card-wrapper {
+  background: #FFFFFF;
+  border: 1px solid #E1E6EF;
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-top: 36px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+.stepper-grid-desktop {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .stepper-grid-desktop {
+    display: none;
+  }
+}
+
+.step-item-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #64748B;
+  transition: all 180ms ease;
+  z-index: 2;
+}
+
+.step-item-col.completed .step-circle {
+  background: #146EF5;
+  border-color: #146EF5;
+  color: #FFFFFF;
+}
+
+.step-item-col.active .step-circle {
+  background: #146EF5;
+  border-color: #146EF5;
+  color: #FFFFFF;
+  box-shadow: 0 0 0 5px rgba(20, 110, 245, 0.12);
+}
+
+.step-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748B;
+  margin-top: 10px;
+  white-space: nowrap;
+}
+
+.step-item-col.active .step-label {
+  color: #0B1026;
+  font-weight: 700;
+}
+
+.step-item-col.completed .step-label {
+  color: #334155;
+}
+
+.step-current-tag {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #146EF5;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.step-connector-line {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: #E2E8F0;
+  z-index: 1;
+}
+
+.step-connector-line.completed {
+  background: #146EF5;
+}
+
+/* Mobile Stepper Card */
+.stepper-card-mobile {
+  display: none;
+  background: #FFFFFF;
+  border: 1px solid #E1E6EF;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-top: 24px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+@media (max-width: 768px) {
+  .stepper-card-mobile {
+    display: block;
+  }
+}
+
+.mobile-step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.mobile-step-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: #146EF5;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mobile-step-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0B1026;
+}
+
+.mobile-progress-track {
+  width: 100%;
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.mobile-progress-bar {
+  height: 100%;
+  background: #146EF5;
+  border-radius: 999px;
+  transition: width 240ms ease;
+}
+
+/* Form Content Card */
+.form-content-card {
+  background: #FFFFFF;
+  border: 1px solid #E1E6EF;
+  border-radius: 16px;
+  padding: 36px;
+  margin-top: 24px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+}
+
+@media (max-width: 640px) {
+  .form-content-card {
+    padding: 20px 16px;
+  }
+}
+
+.form-step-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #146EF5;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form-step-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0B1026;
+  margin-bottom: 6px;
+}
+
+.form-step-sub {
+  font-size: 15px;
+  color: #64748B;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+.form-2col-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 640px) {
+  .form-2col-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.form-field-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-field-full {
+  grid-column: 1 / -1;
+}
+
+.form-label-custom {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 7px;
+}
+
+.form-label-custom .req-star {
+  color: #EF4444;
+  margin-left: 2px;
+}
+
+.form-input-custom {
+  height: 48px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 15px;
+  color: #0B1026;
+  background: #FFFFFF;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.form-input-custom:focus {
+  border-color: #146EF5;
+  box-shadow: 0 0 0 3px rgba(20, 110, 245, 0.10);
+}
+
+.form-helper-text {
+  font-size: 12px;
+  color: #64748B;
+  margin-top: 5px;
+}
+
+/* Bottom Action Bar */
+.form-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #E2E8F0;
+}
+
+@media (max-width: 640px) {
+  .form-action-bar {
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+  .form-action-bar button {
+    width: 100%;
+  }
+}
+
+.save-draft-btn {
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748B;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 150ms ease;
+}
+
+.save-draft-btn:hover {
+  color: #146EF5;
+}
+
+/* Trust Banner Footer */
+.form-trust-banner {
+  margin-top: 36px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #475467;
+}
+
+.form-trust-banner svg {
+  color: #146EF5;
+  flex-shrink: 0;
+}
