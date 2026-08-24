@@ -32,56 +32,55 @@ export const UnifiedSearch = () => {
 
   return (
     <div>
-      <form onSubmit={handleSubmit} className="hero-search-box">
-        <Search style={{ color: 'var(--color-primary)', flexShrink: 0 }} size={22} />
+      {/* Unified Search Box */}
+      <form onSubmit={handleSubmit} className="search-container">
+        <Search className="search-box-icon" size={22} />
         <input 
           type="text" 
-          className="hero-search-input" 
+          className="search-input" 
           value={inputVal}
           onChange={(e) => setInputVal(e.target.value)}
-          placeholder="Search vehicle number, licence number or application ID..." 
+          placeholder="Search vehicle number, licence or application ID..." 
+          aria-label="Search vehicle number, licence or application ID"
         />
-        <button type="submit" className="btn btn-primary btn-lg" style={{ height: '46px', gap: '6px' }}>
+        <button type="submit" className="search-btn btn-primary">
           <span>Search</span>
           <ArrowRight size={18} />
         </button>
       </form>
 
-      {/* Popular Search Chips & Trust Signals */}
-      <div style={{ marginTop: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-        <div className="quick-action-pills">
-          <span style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', alignSelf: 'center', fontWeight: 500 }}>Popular:</span>
-          <button 
-            type="button"
-            className="action-pill" 
-            onClick={() => handleChipClick('MH12AB1234', 'vehicle')}
-          >
-            Vehicle Status (MH12AB1234)
-          </button>
-          <button 
-            type="button"
-            className="action-pill" 
-            onClick={() => handleChipClick('TO-2026-001245', 'status')}
-          >
-            Application Status (TO-2026-001245)
-          </button>
-          <button 
-            type="button"
-            className="action-pill" 
-            onClick={() => handleChipClick('CH-99481023', 'challan')}
-          >
-            Check Challan (CH-99481023)
-          </button>
-        </div>
+      {/* Popular Search Chips */}
+      <div className="search-chips-row">
+        <span className="search-chips-label">Popular</span>
+        <button 
+          type="button"
+          className="search-chip" 
+          onClick={() => handleChipClick('MH12AB1234', 'vehicle')}
+        >
+          Vehicle Status · MH12AB1234
+        </button>
+        <button 
+          type="button"
+          className="search-chip" 
+          onClick={() => handleChipClick('TO-2026-001245', 'status')}
+        >
+          Application Status · TO-2026-001245
+        </button>
+        <button 
+          type="button"
+          className="search-chip" 
+          onClick={() => handleChipClick('CH-99481023', 'challan')}
+        >
+          Check Challan · CH-99481023
+        </button>
+      </div>
 
-        {/* Hero Trust Signals */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.775rem', color: 'var(--color-text-secondary)', fontWeight: 500 }}>
-          <span>Secure government experience</span>
-          <span>•</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><CheckCircle2 size={13} style={{ color: 'var(--color-success)' }} /> Accessible</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><CheckCircle2 size={13} style={{ color: 'var(--color-success)' }} /> Mobile friendly</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><CheckCircle2 size={13} style={{ color: 'var(--color-success)' }} /> Multi-language</span>
-        </div>
+      {/* Trust Indicators */}
+      <div className="trust-row">
+        <span className="trust-item"><CheckCircle2 size={15} /> Accessible</span>
+        <span className="trust-item"><CheckCircle2 size={15} /> Mobile friendly</span>
+        <span className="trust-item"><CheckCircle2 size={15} /> Multi-language</span>
+        <span className="trust-item"><CheckCircle2 size={15} /> Secure government experience</span>
       </div>
     </div>
   );

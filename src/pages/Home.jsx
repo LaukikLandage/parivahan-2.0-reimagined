@@ -17,7 +17,7 @@ export const Home = () => {
       {/* 2-Column Transport Hero Section */}
       <section className="hero">
         <div className="container">
-          <div className="hero-grid-container">
+          <div className="hero-grid">
             {/* Left Content Column */}
             <div className="hero-content-col">
               <span className="hero-eyebrow">PARIVAHAN 2.0 • CITIZEN SERVICE PORTAL</span>
