@@ -87,12 +87,7 @@ export const Header = () => {
           >
             Vehicle Services
           </button>
-          <button 
-            className={`nav-link ${activeTab === 'application' ? 'active' : ''}`}
-            onClick={() => handleNavClick('application')}
-          >
-            Licence Services
-          </button>
+
           <button 
             className={`nav-link ${activeTab === 'status' ? 'active' : ''}`}
             onClick={() => handleNavClick('status')}
@@ -183,10 +178,7 @@ export const Header = () => {
               <Car size={18} />
               <span>Vehicle Services</span>
             </button>
-            <button onClick={() => handleNavClick('application')} className="mobile-drawer-item">
-              <FileText size={18} />
-              <span>Licence Services</span>
-            </button>
+
             <button onClick={() => handleNavClick('status')} className="mobile-drawer-item">
               <ShieldCheck size={18} />
               <span>Compliance</span>
