@@ -1,4 +1,4 @@
-/* PARIVAHAN 2.0 - GLOBALS & STRICT CONTROL STYLING */
+/* PARIVAHAN 2.0 - GLOBALS & SYSTEM LAYOUT CONSTRAINTS */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
 
 *, *::before, *::after {
@@ -22,26 +22,38 @@ body {
   min-height: 100vh;
 }
 
-/* Page Layout Container - 1280px Max Width with Generous Margins */
+/* Global Centered Layout Container System (1280px max-width) */
 .container {
-  width: calc(100% - 48px);
+  width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
+  padding-left: var(--space-8); /* 32px desktop */
+  padding-right: var(--space-8);
 }
 
 .container-narrow {
-  width: calc(100% - 48px);
-  max-width: 940px;
+  width: 100%;
+  max-width: var(--container-narrow);
   margin-inline: auto;
+  padding-left: var(--space-8);
+  padding-right: var(--space-8);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .container, .container-narrow {
-    width: calc(100% - 32px);
+    padding-left: var(--space-6); /* 24px tablet */
+    padding-right: var(--space-6);
   }
 }
 
-/* MANDATORY OVERRIDE: ZERO BROWSER-DEFAULT CONTROL UI */
+@media (max-width: 640px) {
+  .container, .container-narrow {
+    padding-left: var(--space-4); /* 16px mobile */
+    padding-right: var(--space-4);
+  }
+}
+
+/* STRICT OVERRIDE: ZERO BROWSER-DEFAULT CONTROL STYLING */
 button {
   font-family: inherit;
   cursor: pointer;
@@ -52,43 +64,43 @@ button {
 
 input, select, textarea {
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: var(--font-body);
   color: var(--color-text-primary);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   padding: 0.75rem 1rem;
   outline: none;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
   appearance: none;
   -webkit-appearance: none;
 }
 
 input:focus, select:focus, textarea:focus {
-  border-color: var(--color-primary);
+  border-color: var(--color-blue-primary);
   box-shadow: 0 0 0 3px rgba(20, 110, 245, 0.15);
 }
 
 .form-label {
   display: block;
-  font-size: 0.875rem;
+  font-size: var(--font-small);
   font-weight: 600;
-  color: var(--color-navy-900);
+  color: var(--color-navy-950);
   margin-bottom: var(--space-2);
 }
 
 .form-hint {
-  font-size: 0.8rem;
+  font-size: var(--font-caption);
   color: var(--color-text-muted);
   margin-top: 4px;
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-blue-primary);
   text-decoration: none;
-  transition: color var(--transition-fast);
+  transition: color 180ms ease;
 }
 
 a:hover {
-  color: var(--color-primary-hover);
+  color: var(--color-blue-hover);
 }
