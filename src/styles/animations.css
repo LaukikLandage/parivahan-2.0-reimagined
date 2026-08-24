@@ -1,105 +1,163 @@
-/* PARIVAHAN 2.0 - ANIMATIONS & TRICOLOUR LOADER */
+/* ============================================================
+   PARIVAHAN 2.0 — KEYFRAME ANIMATIONS & INITIAL LOADER
+   Strict animation rules. Calibrated durations.
+   ============================================================ */
 
+/* ─── Page & General Transitions ─── */
+.page-transition {
+  animation: pageFadeIn 220ms var(--ease-out) both;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Premium Full-Screen Loader ─── */
 .parivahan-loader-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: var(--color-navy-950);
-  z-index: 10000;
+  background-color: #0B1026;
+  z-index: var(--z-loader);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  opacity: 1;
+  visibility: visible;
+}
+
+.parivahan-loader-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 300ms ease, visibility 300ms ease;
+  pointer-events: none;
+}
+
+.loader-content-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #FFFFFF;
-  transition: opacity 350ms ease, visibility 350ms ease;
-}
-
-.parivahan-loader-overlay.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.loader-badge-container {
   text-align: center;
-  margin-bottom: var(--space-6);
-  animation: pulseEmblem 3s ease-in-out infinite;
+  max-width: 480px;
+  width: calc(100% - 32px);
 }
 
-.loader-emblem-img {
-  height: 72px;
-  width: auto;
-  margin-bottom: var(--space-3);
-  filter: drop-shadow(0 4px 12px rgba(255, 153, 51, 0.2));
+.loader-branding {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--sp-8);
 }
 
-.loader-brand-title {
-  font-size: 1.5rem;
-  font-weight: 900;
-  letter-spacing: 2px;
+.loader-logo {
+  width: clamp(140px, 16vw, 220px);
+  height: auto;
+  aspect-ratio: auto;
+  opacity: 0;
+  transform: scale(0.96);
+  animation: logoIntro 0.6s cubic-bezier(0.16, 1, 0.3, 1) 200ms forwards;
+}
+
+.loader-title {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
   color: #FFFFFF;
+  margin-top: var(--sp-6);
+  line-height: 1.1;
+  opacity: 0;
+  animation: simpleFadeIn 0.6s var(--ease-out) 1000ms forwards;
 }
 
-.loader-brand-subtitle {
-  font-size: 0.8rem;
-  color: #98A2B3;
-  letter-spacing: 1px;
+.loader-subtitle {
+  font-size: var(--font-body);
+  font-weight: 500;
+  color: #94A3B8;
+  letter-spacing: 0.04em;
+  margin-top: var(--sp-2);
+  line-height: 1.3;
+  opacity: 0;
+  animation: simpleFadeIn 0.6s var(--ease-out) 1000ms forwards;
 }
 
-.tricolour-progress-track {
-  width: 280px;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 9999px;
+/* ─── Tricolour Progress Indicator ─── */
+.loader-progress-track {
+  width: 240px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
   overflow: hidden;
-  position: relative;
-  margin-bottom: var(--space-4);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+  margin-bottom: var(--sp-6);
+  opacity: 0;
+  animation: simpleFadeIn 0.4s var(--ease-out) 1200ms forwards;
 }
 
-.tricolour-progress-fill {
+.loader-progress-fill {
   height: 100%;
   width: 0%;
+  border-radius: var(--radius-full);
   background: linear-gradient(90deg, 
     #FF9933 0%, 
-    #FF9933 33.3%, 
-    #FFFFFF 33.3%, 
-    #FFFFFF 66.6%, 
-    #138808 66.6%, 
+    #FF9933 35%, 
+    #FFFFFF 45%, 
+    #FFFFFF 55%, 
+    #138808 65%, 
     #138808 100%
   );
-  border-radius: 9999px;
-  animation: fillProgress 2.2s ease-in-out forwards;
+  animation: progressFill 3.6s cubic-bezier(0.4, 0, 0.2, 1) 1200ms forwards;
 }
 
-.loader-status-msg {
-  font-size: 0.875rem;
-  color: #98A2B3;
+.loader-status {
+  font-size: var(--font-sm);
+  color: #94A3B8;
   font-weight: 500;
-  min-height: 1.5em;
+  min-height: 20px;
+  line-height: 1.4;
+  opacity: 0;
+  animation: simpleFadeIn 0.4s var(--ease-out) 1200ms forwards;
 }
 
-@keyframes fillProgress {
-  0% { width: 0%; }
-  30% { width: 45%; }
-  70% { width: 85%; }
+/* ─── CSS Animations ─── */
+@keyframes logoIntro {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes simpleFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes progressFill {
+  0%   { width: 0%; }
+  35%  { width: 30%; }
+  75%  { width: 85%; }
+  90%  { width: 95%; }
   100% { width: 100%; }
 }
 
-@keyframes pulseEmblem {
-  0%, 100% { transform: scale(1); opacity: 0.95; }
-  50% { transform: scale(1.03); opacity: 1; }
-}
-
+/* ─── Reduced Motion Overrides ─── */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  .loader-logo {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
-  .tricolour-progress-fill {
+  .loader-title, .loader-subtitle, .loader-progress-track, .loader-status {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .loader-progress-fill {
     width: 100% !important;
     animation: none !important;
+  }
+  .page-transition {
+    animation: none !important;
+    transform: none !important;
   }
 }

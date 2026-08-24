@@ -1,6 +1,6 @@
 import React from 'react';
 import { useAppStore } from './store/useAppStore';
-import { TricolourLoader } from './components/common/TricolourLoader';
+import { ParivahanLoader } from './components/common/ParivahanLoader';
 import { GovernmentBar } from './components/common/GovernmentBar';
 import { PrototypeMarquee } from './components/common/PrototypeMarquee';
 import { Header } from './components/common/Header';
@@ -18,7 +18,7 @@ export function App() {
 
   return (
     <div className={`app-root ${highContrast ? 'high-contrast-mode' : ''}`}>
-      <TricolourLoader />
+      <ParivahanLoader />
       <GovernmentBar />
       <PrototypeMarquee />
       <Header />
