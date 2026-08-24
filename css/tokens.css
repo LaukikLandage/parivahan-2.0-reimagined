@@ -1,0 +1,110 @@
+/* PARIVAHAN 2.0 - DESIGN TOKENS */
+:root {
+  /* Color Palette - Government Authority & Trust */
+  --color-navy-950: #0B1026;
+  --color-navy-900: #11183A;
+  --color-navy-800: #182250;
+  --color-navy-700: #212D69;
+  
+  --color-blue-primary: #146EF5;
+  --color-blue-hover: #0F57C8;
+  --color-blue-secondary: #2F80ED;
+  --color-blue-light: #EAF2FF;
+  --color-blue-subtle: #F0F6FE;
+
+  /* Tricolour Subtle Identity Accents */
+  --color-saffron: #FF9933;
+  --color-tricolour-white: #FFFFFF;
+  --color-green-flag: #138808;
+
+  /* Neutral Surface & Backgrounds */
+  --color-bg-main: #F7F8FA;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #F3F4F6;
+  --color-bg-alt: #EDF0F5;
+
+  /* Typography & Text */
+  --color-text-primary: #111827;
+  --color-text-secondary: #4B5563;
+  --color-text-tertiary: #6B7280;
+  --color-text-inverse: #FFFFFF;
+  --color-text-inverse-muted: #9CA3AF;
+
+  /* Borders & Dividers */
+  --color-border: #E5E7EB;
+  --color-border-hover: #D1D5DB;
+  --color-border-focus: #146EF5;
+
+  /* Semantic Feedback Colors */
+  --color-success: #16803C;
+  --color-success-bg: #E6F4EA;
+  --color-warning: #B7791F;
+  --color-warning-bg: #FEF3C7;
+  --color-danger: #C62828;
+  --color-danger-bg: #FEE2E2;
+  --color-info: #146EF5;
+  --color-info-bg: #EAF2FF;
+
+  /* Spacing Scale (8px baseline) */
+  --space-0-5: 0.125rem; /* 2px */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+
+  /* Radius System */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Elevation & Shadows - Subtle & Restrained */
+  --shadow-xs: 0 1px 2px rgba(11, 16, 38, 0.04);
+  --shadow-sm: 0 2px 4px rgba(11, 16, 38, 0.06);
+  --shadow-md: 0 4px 12px rgba(11, 16, 38, 0.08);
+  --shadow-lg: 0 12px 24px -4px rgba(11, 16, 38, 0.12);
+  --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+
+  /* Layout Container Max-Widths */
+  --container-max-width: 1280px;
+  --container-narrow-width: 960px;
+  --container-form-width: 760px;
+
+  /* Z-Index Layers */
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-dropdown: 200;
+  --z-header: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-loader: 1000;
+  --z-toast: 1100;
+
+  /* Motion & Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* High Contrast Theme Variables Override */
+[data-theme="high-contrast"] {
+  --color-navy-950: #000000;
+  --color-navy-900: #000000;
+  --color-navy-800: #111111;
+  --color-bg-main: #FFFFFF;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #F0F0F0;
+  --color-text-primary: #000000;
+  --color-text-secondary: #111111;
+  --color-border: #000000;
+  --color-blue-primary: #004080;
+  --color-blue-light: #E0EBF5;
+}

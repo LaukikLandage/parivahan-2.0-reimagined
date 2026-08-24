@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130" width="100" height="130">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 50 15 C 38 15 32 25 32 36 C 32 46 38 52 44 55 C 42 58 38 60 30 62 C 25 64 22 70 24 76 C 26 82 32 85 38 84 C 44 83 48 80 50 78 C 52 80 56 83 62 84 C 68 85 74 82 76 76 C 78 70 75 64 70 62 C 62 60 58 58 56 55 C 62 52 68 46 68 36 C 68 25 62 15 50 15 Z" fill="#0B1026" stroke="#FF9933" stroke-width="2"/>
+    <path d="M 43 28 Q 50 20 57 28 Q 50 35 43 28 Z" fill="#FF9933"/>
+    <circle cx="45" cy="30" r="1.5" fill="#FFFFFF"/>
+    <circle cx="55" cy="30" r="1.5" fill="#FFFFFF"/>
+    <path d="M 47 38 Q 50 42 53 38" stroke="#FFFFFF" stroke-width="1.5"/>
+    <g transform="translate(50, 96)">
+      <circle cx="0" cy="0" r="14" fill="#FFFFFF" stroke="#146EF5" stroke-width="2.5"/>
+      <circle cx="0" cy="0" r="2.5" fill="#146EF5"/>
+      <line x1="0" y1="-14" x2="0" y2="14" stroke="#146EF5" stroke-width="1"/>
+      <line x1="-14" y1="0" x2="14" y2="0" stroke="#146EF5" stroke-width="1"/>
+      <line x1="-10" y1="-10" x2="10" y2="10" stroke="#146EF5" stroke-width="1"/>
+      <line x1="-10" y1="10" x2="10" y2="-10" stroke="#146EF5" stroke-width="1"/>
+      <line x1="-5" y1="-13" x2="5" y2="13" stroke="#146EF5" stroke-width="1"/>
+      <line x1="-13" y1="-5" x2="13" y2="5" stroke="#146EF5" stroke-width="1"/>
+    </g>
+    <rect x="15" y="112" width="70" height="6" rx="2" fill="#11183A" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="50" y="126" font-family="'Inter', sans-serif" font-size="7.5" font-weight="700" fill="#111827" text-anchor="middle" letter-spacing="0.5">सत्यमेव जयते</text>
+  </g>
+</svg>

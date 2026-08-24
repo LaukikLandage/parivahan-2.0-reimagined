@@ -1,0 +1,84 @@
+/* PARIVAHAN 2.0 - DESIGN TOKENS & VISUAL SYSTEM OVERHAUL */
+:root {
+  /* Primary Navy & Blue Palette */
+  --color-navy-950: #0B1026;
+  --color-navy-900: #11183A;
+  --color-navy-800: #182250;
+  --color-navy-700: #212D69;
+
+  --color-primary: #146EF5;
+  --color-primary-hover: #0F5ED7;
+  --color-blue-500: #2F80ED;
+  --color-blue-100: #EAF2FF;
+  --color-blue-subtle: #F0F4FA;
+
+  /* Subtle Tricolour Accents */
+  --color-saffron: #FF9933;
+  --color-tricolour-white: #FFFFFF;
+  --color-green-flag: #138808;
+
+  /* Neutral Backgrounds & Text */
+  --color-background: #F7F8FA;
+  --color-surface: #FFFFFF;
+  --color-bg-subtle: #F3F4F6;
+
+  --color-text-primary: #101828;
+  --color-text-secondary: #667085;
+  --color-text-muted: #98A2B3;
+  --color-text-inverse: #FFFFFF;
+
+  /* Strict Borders */
+  --color-border: #E4E7EC;
+  --color-border-strong: #D0D5DD;
+  --color-border-focus: #146EF5;
+
+  /* Status Colors */
+  --color-success: #16803C;
+  --color-success-bg: #E6F4EA;
+  --color-warning: #B7791F;
+  --color-warning-bg: #FEF3C7;
+  --color-danger: #C62828;
+  --color-danger-bg: #FEE2E2;
+
+  /* Spacing Scale (4/8 Baseline) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Radius Scale */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-full: 9999px;
+
+  /* Restrained Shadows */
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0 2px 4px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 4px 12px -2px rgba(16, 24, 40, 0.08);
+  --shadow-lg: 0 12px 24px -4px rgba(16, 24, 40, 0.12);
+
+  /* Container */
+  --container-max: 1280px;
+  --container-padding: 24px;
+}
+
+[data-theme="high-contrast"] {
+  --color-navy-950: #000000;
+  --color-navy-900: #000000;
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #000000;
+  --color-text-secondary: #111111;
+  --color-border: #000000;
+  --color-primary: #004080;
+}
