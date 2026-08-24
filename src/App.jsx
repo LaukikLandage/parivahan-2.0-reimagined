@@ -2,6 +2,7 @@ import React from 'react';
 import { useAppStore } from './store/useAppStore';
 import { TricolourLoader } from './components/common/TricolourLoader';
 import { GovernmentBar } from './components/common/GovernmentBar';
+import { PrototypeMarquee } from './components/common/PrototypeMarquee';
 import { Header } from './components/common/Header';
 import { Footer } from './components/common/Footer';
 import { Home } from './pages/Home';
@@ -19,11 +20,7 @@ export function App() {
     <div className={`app-root ${highContrast ? 'high-contrast-mode' : ''}`}>
       <TricolourLoader />
       <GovernmentBar />
-
-      <div className="prototype-disclaimer-bar">
-        <span><strong>CONCEPTUAL PROTOTYPE:</strong> PARIVAHAN 2.0 is an independent citizen UI/UX redesign concept. Not an official replacement for government deployment.</span>
-      </div>
-
+      <PrototypeMarquee />
       <Header />
 
       <main style={{ flex: 1 }}>
