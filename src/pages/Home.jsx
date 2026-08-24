@@ -2,6 +2,7 @@ import React from 'react';
 import { UnifiedSearch } from '../components/common/UnifiedSearch';
 import { AlertBanner } from '../components/common/AlertBanner';
 import { ServiceGrid } from '../components/services/ServiceGrid';
+import { HeroTransportVisual } from '../components/common/HeroTransportVisual';
 import { useAppStore } from '../store/useAppStore';
 import { CarFront, ArrowRight, ShieldCheck, Clock } from 'lucide-react';
 import { MOCK_DATA } from '../data/mockData';
@@ -13,19 +14,27 @@ export const Home = () => {
 
   return (
     <div className="fade-in">
-      {/* Compact Service Hero */}
+      {/* 2-Column Transport Hero Section */}
       <section className="hero">
         <div className="container">
-          <div style={{ maxWidth: '820px' }}>
-            <span className="hero-eyebrow">PARIVAHAN 2.0 • CITIZEN SERVICE PORTAL</span>
-            <h1 className="hero-heading">
-              What do you need to do today?
-            </h1>
-            <p className="hero-sub">
-              Access vehicle, driving licence and transport services from one place.
-            </p>
+          <div className="hero-grid-container">
+            {/* Left Content Column */}
+            <div className="hero-content-col">
+              <span className="hero-eyebrow">PARIVAHAN 2.0 • CITIZEN SERVICE PORTAL</span>
+              <h1 className="hero-heading">
+                What do you need to do today?
+              </h1>
+              <p className="hero-sub">
+                Access vehicle, driving licence and transport services from one place.
+              </p>
 
-            <UnifiedSearch />
+              <UnifiedSearch />
+            </div>
+
+            {/* Right Transport Visual Column */}
+            <div className="hero-visual-col">
+              <HeroTransportVisual />
+            </div>
           </div>
         </div>
       </section>
